@@ -1,5 +1,6 @@
 ﻿#include "PCH.h"
 #include "STRPMTransport.h"
+#include "NpcSyncFix.h"
 
 #include "ActorResolver.h"
 #include "CoopSessionManager.h"
@@ -498,6 +499,9 @@ namespace OStimTogether
             static_cast<const char*>(message.data),
             message.size);
         const auto sender = SafeSenderName(message);
+        if (NpcSyncFix::GetSingleton().TryHandleNetworkMessage(payload)) {
+            return;
+        }
         const auto resolved = ResolveProxy(message.sender.connectionID);
 
         SKSE::log::info(
@@ -585,6 +589,7 @@ namespace OStimTogether
             event.newFormID);
     }
 }
+
 
 
 

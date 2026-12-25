@@ -10,6 +10,7 @@
 #include "FreeSceneRootSync.h"
 #include "FreeSceneSelfOriginLock.h"
 #include "ParticipantAlignmentSync.h"
+#include "NpcSyncFix.h"
 #include "Input.h"
 #include "MirrorUndressRepair.h"
 #include "OCumStateSync.h"
@@ -128,6 +129,7 @@ namespace
             // only their own ActorAlignmentData; receivers apply it once to
             // that sender's proxy before the synchronized phase replay.
             OStimTogether::ParticipantAlignmentSync::GetSingleton().Initialize();
+            OStimTogether::NpcSyncFix::GetSingleton().Initialize();
 
             // Shared free scenes keep only the REMOTE STR proxy's logical
             // reference origin on the common center. The mirror's true local
@@ -262,6 +264,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* skse)
     messaging->RegisterListener(OnSKSEMessage);
     return true;
 }
+
 
 
 
